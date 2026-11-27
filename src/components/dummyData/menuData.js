@@ -25,3 +25,59 @@ export const menuData = [
         url: '/Journal'
     },
 ]
+
+export const categoryData = [
+    {
+        id: 1,
+        label: "category 1",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "category 2",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "category 3",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "category 4",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "category 5",
+        url: '#'
+    },
+]
+
+export const footerNavData = [
+    {
+        id: 1,
+        label: "Privacy Policy",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "Terms & Conditions",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "Special E-shop",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "Shipping",
+        url: '#'
+    },
+    {
+        id: 1,
+        label: "Secure Payments",
+        url: '#'
+    },
+]
