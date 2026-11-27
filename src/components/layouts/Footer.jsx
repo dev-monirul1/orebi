@@ -10,7 +10,7 @@ import Peragraph from "../ui/Peragraph";
 
 const Footer = () => {
   return (
-    <footer className="bg-[#F5F5F3] pt-13.75 pb-13">
+    <footer className="bg-footerbg pt-13.75 pb-13">
       <Container>
         <div className="grid grid-cols-[210px_210px_210px_410px_auto] gap-12">
           <div className="">

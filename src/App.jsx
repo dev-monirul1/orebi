@@ -5,6 +5,7 @@ import ContactIndex from './pages/contact/ContactIndex';
 import ShopIndex from './pages/shop/ShopIndex';
 import RootLayout from './components/layouts/RootLayout';
 import CastomError from './components/common/CastomError';
+import LoginIndex from './pages/login/LoginIndex';
 
 
 
@@ -16,6 +17,7 @@ const router = createBrowserRouter(
       <Route index element={<HomeIndex />} />
       <Route path="/contact" element={<ContactIndex />} />
       <Route path="/shop" element={<ShopIndex />} />
+      <Route path="/login" element={<LoginIndex />} />
       <Route path="*" element={<CastomError />} />
     </Route>
   )
