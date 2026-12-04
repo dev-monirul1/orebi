@@ -1,12 +1,55 @@
-import React from "react";
+import React, { useState } from "react";
 import Container from "../../components/common/Container";
 import BreadCrumb from "../../components/common/BreadCrumb";
 import SectionHeading from "../../components/common/SectionHeading";
 import Line from "../../components/common/Line";
 import Input from "../../components/ui/Input";
 import PrimaryButton from "../../components/ui/PrimaryButton";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionItemButton,
+  AccordionItemHeading,
+  AccordionItemPanel,
+} from "react-accessible-accordion";
+import { FaMinus, FaPlus } from "react-icons/fa";
+
+const data = [
+  {
+    id: 1,
+    title: "Germany Office",
+    list: [
+      "575 Crescent Ave. Quakertown, PA 18951",
+      "+432 533 12 523",
+      "info@domain.com",
+      "Mon - Fri: 9am - 6pm",
+    ],
+  },
+  {
+    id: 2,
+    title: "Slovakia Office",
+    list: [
+      "575 Crescent Ave. Quakertown, PA 18951",
+      "+432 533 12 523",
+      "info@domain.com",
+      "Mon - Fri: 9am - 6pm",
+    ],
+  },
+  {
+    id: 3,
+    title: "Lithuania Office",
+    list: [
+      "575 Crescent Ave. Quakertown, PA 18951",
+      "+432 533 12 523",
+      "info@domain.com",
+      "Mon - Fri: 9am - 6pm",
+    ],
+  },
+];
 
 const ContactIndex = () => {
+  const [activeItem, setActiveItem] = useState();
+
   return (
     <section className="pt-31 pb-35">
       <Container>
@@ -48,15 +91,46 @@ const ContactIndex = () => {
           </div>
           <PrimaryButton text="Continue" className="mt-6" />
         </form>
-        <div className="mt-35">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d58377.87657621304!2d90.32804822167972!3d23.867720199999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c59430b6f927%3A0xee94d100e3d13174!2sAzampur%20Bus%20Stand%2C%20Uttara%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1796112841511!5m2!1sen!2sbd"
-              className="w-full h-[450px] border-0"
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="strict-origin-when-cross-origin"
-            ></iframe>
+        <div className="mt-35 relative">
+          <iframe
+            src="https://maps.google.com/maps?q=23.86772,90.32805&z=14&output=embed"
+            className="w-full h-[572px] md:h-[400px] lg:h-[450px] border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          ></iframe>
+          <div className="w-[450px] bg-white absolute top-1/2 -translate-1/2 left-80">
+            <Accordion>
+              {data.map((item) => (
+                <AccordionItem
+                  key={item.id}
+                  className=" border-b border-line last:border-b-0"
+                >
+                  <AccordionItemHeading
+                    onClick={() => setActiveItem(item.id)}
+                    className="cursor-pointer "
+                  >
+                    <AccordionItemButton className="px-5 py-7.5 text-base font-bold text-black1 flex justify-between items-center">
+                      {item.title}
+                      {activeItem == item.id ? <FaMinus /> :  <FaPlus /> }
+                    </AccordionItemButton>
+                  </AccordionItemHeading>
+                  <AccordionItemPanel>
+                    <ul className="grid grid-cols-1 gap-y-2.5 px-5 pb-7.5">
+                      {item?.list.map((listItem, listIndex) => (
+                        <li
+                          key={listIndex}
+                          className="text-base text-[#767676] font-normal"
+                        >
+                          {listItem}
+                        </li>
+                      ))}
+                    </ul>
+                  </AccordionItemPanel>
+                </AccordionItem>
+              ))}
+            </Accordion>
           </div>
+        </div>
       </Container>
     </section>
   );
