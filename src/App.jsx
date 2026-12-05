@@ -8,6 +8,7 @@ import CastomError from './components/common/CastomError';
 import LoginIndex from './pages/login/LoginIndex';
 import MyAccountIndex from './pages/my account/MyAccountIndex';
 import MyAccountLayouts from './components/layouts/MyAccountLayouts';
+import Registration from './pages/registration/Registration';
 
 
 
@@ -20,6 +21,7 @@ const router = createBrowserRouter(
       <Route path="/contact" element={<ContactIndex />} />
       <Route path="/shop" element={<ShopIndex />} />
       <Route path="/login" element={<LoginIndex />} />
+      <Route path="/registration" element={<Registration />} />
       <Route path="*" element={<CastomError />} />
       <Route  element={<MyAccountLayouts />}> 
         <Route path='/dashboard' element={"ata dashboard"} />
