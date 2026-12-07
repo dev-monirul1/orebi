@@ -9,6 +9,7 @@ import LoginIndex from './pages/login/LoginIndex';
 import MyAccountIndex from './pages/my account/MyAccountIndex';
 import MyAccountLayouts from './components/layouts/MyAccountLayouts';
 import Registration from './pages/registration/Registration';
+import DashboardIndex from './pages/dashboard/DashboardIndex';
 
 
 
@@ -24,7 +25,7 @@ const router = createBrowserRouter(
       <Route path="/registration" element={<Registration />} />
       <Route path="*" element={<CastomError />} />
       <Route  element={<MyAccountLayouts />}> 
-        <Route path='/dashboard' element={"ata dashboard"} />
+        <Route path='/dashboard' element={<DashboardIndex/>} />
         <Route path='/others' element={"ata others"} />
         <Route path='/downloads' element={"ata downloads"} />
         <Route path='/addresses' element={"ata address"} />

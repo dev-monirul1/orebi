@@ -2,7 +2,7 @@ import React from 'react'
 
 const MyAccountIndex = () => {
   return (
-    <div>MyAccountIndex\</div>
+    <div>MyAccountIndex</div>
   )
 }
 
