@@ -8,6 +8,23 @@ import Input from "../../components/ui/Input";
 import PrimaryButton from "../../components/ui/PrimaryButton";
 
 const Registration = () => {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(e.target);
+
+    const data = Object.fromEntries(formData.entries());
+
+    if (data.password !== data.confirmPassword) {
+      alert("Password does not match!");
+      return;
+    }
+
+    console.log("Registration Data:", data);
+
+    alert("Registration Successful!");
+  };
+
   return (
     <section className="pt-31 pb-35">
       <Container>
@@ -17,186 +34,156 @@ const Registration = () => {
           className="mt-[127px] max-w-[644px] text-gray1"
         />
         <Line className="mt-[62px] mb-[57px]" />
-        <SectionHeading text="Your Personal Details" />
-        <form action="" className="max-w-[1055px] mt-10.5">
-          <div className=" gap-10 grid grid-cols-2 ">
+        <form onSubmit={handleSubmit} className="max-w-[1055px] mt-10.5">
+          <SectionHeading text="Your Personal Details" />
+          <div className="grid grid-cols-2 gap-10 mt-10.5">
             <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                First Name
-              </label>
+              <label className="text-base font-bold">First Name</label>
               <Input
                 className="border-b border-line py-4 outline-0"
                 placeholder="First Name"
                 name="firstName"
                 type="text"
+                required
               />
             </div>
             <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Last Name
-              </label>
+              <label className="text-base font-bold">Last Name</label>
               <Input
                 className="border-b border-line py-4 outline-0"
                 placeholder="Last Name"
                 name="lastName"
                 type="text"
+                required
               />
             </div>
             <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Email address
-              </label>
+              <label className="text-base font-bold">Email address</label>
               <Input
                 className="border-b border-line py-4 outline-0"
                 placeholder="company@domain.com"
                 name="email"
                 type="email"
+                required
               />
             </div>
             <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Telephone
-              </label>
+              <label className="text-base font-bold">Telephone</label>
               <Input
                 className="border-b border-line py-4 outline-0"
                 placeholder="Your phone number"
-                name="number"
-                type="number"
+                name="phone"
+                type="tel"
+                pattern="[0-9]{11}"
+                title="Enter an 11 digit phone number"
+                required
               />
             </div>
           </div>
-        </form>
-        <Line className="mt-[69px] mb-[58px]" />
-        <SectionHeading text="New Customer" />
-        <form action="" className="max-w-[1055px] mt-10.5">
-          <div className=" gap-10 grid grid-cols-2 ">
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Address 1
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="4279 Zboncak Port Suite 6212"
-                name="firstName"
-                type="text"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Address 2
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="-"
-                name="lastName"
-                type="text"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                City
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="Your city"
-                name="email"
-                type="email"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Post Code
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="05228"
-                name="number"
-                type="number"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Division
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="Please select"
-                name="email"
-                type="email"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                District
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="Please select"
-                name="number"
-                type="number"
-              />
-            </div>
+          <Line className="mt-[69px] mb-[58px]" />
+          <SectionHeading text="New Customer" />
+          <div className="grid grid-cols-2 gap-10 mt-10.5">
+            <Input
+              placeholder="Address 1"
+              name="address1"
+              type="text"
+              required
+              className="border-b border-line py-4 outline-0"
+            />
+            <Input
+              placeholder="Address 2"
+              name="address2"
+              type="text"
+              className="border-b border-line py-4 outline-0"
+            />
+            <Input
+              placeholder="Your city"
+              name="city"
+              type="text"
+              required
+              className="border-b border-line py-4 outline-0"
+            />
+            <Input
+              placeholder="Post Code"
+              name="postCode"
+              type="text"
+              required
+              className="border-b border-line py-4 outline-0"
+            />
+            <Input
+              placeholder="Your Division"
+              name="division"
+              type="text"
+              required
+              className="border-b border-line py-4 outline-0"
+            />
+            <Input
+              placeholder="Your District"
+              name="district"
+              type="text"
+              required
+              className="border-b border-line py-4 outline-0"
+            />
           </div>
-        </form>
-        <Line className="mt-[69px] mb-[58px]" />
-        <SectionHeading text="Your Password" />
-        <form action="" className="max-w-[1055px] mt-10.5">
-          <div className=" gap-10 grid grid-cols-2 ">
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Password
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="Password"
-                name="email"
-                type="email"
-              />
-            </div>
-            <div className="flex flex-col">
-              <label className="text-base font-bold" htmlFor="">
-                Repeat Password
-              </label>
-              <Input
-                className="border-b border-line py-4 outline-0"
-                placeholder="Repeat Password"
-                name="password"
-                type="password"
-              />
-            </div>
-          </div>
-        </form>
-        <Line className="mt-[69px] mb-[58px]" />
-        <div className="flex gap-[15px] items-center text-[#767676] ">
-          <input type="checkbox" />
-          <span>I have read and agree to the Privacy Policy</span>
-        </div>
-        <div className="flex gap-[15px] items-center text-[#767676] ">
-          <span>Subscribe Newsletter</span>
-          <div className="flex items-center gap-5">
-            <label className="flex items-center gap-3 cursor-pointer text-sm">
-              <input
-                type="radio"
-                name="answer"
-                value="yes"
-                className="appearance-none w-3 h-3 border-2 border-gray-500 checked:bg-gray-500 checked:border-gray-500 cursor-pointer"
-              />
-              Yes
-            </label>
+          <Line className="mt-[69px] mb-[58px]" />
+          <SectionHeading text="Your Password" />
 
-            <label className="flex items-center gap-3 cursor-pointer text-sm">
-              <input
-                type="radio"
-                name="answer"
-                value="no"
-                defaultChecked
-                className="appearance-none w-3 h-3 border-2 border-gray-500 checked:bg-gray-500 checked:border-gray-500 cursor-pointer"
-              />
-              No
-            </label>
+          <div className="grid grid-cols-2 gap-10 mt-10.5">
+            <Input
+              placeholder="Password"
+              name="password"
+              type="password"
+              minLength={8}
+              required
+              className="border-b border-line py-4 outline-0"
+            />
+            <Input
+              placeholder="Repeat Password"
+              name="confirmPassword"
+              type="password"
+              minLength={8}
+              required
+              className="border-b border-line py-4 outline-0"
+            />
           </div>
-        </div>
-        <PrimaryButton type="submit" text="Log In" className="mt-7.25" />
+          <Line className="mt-[69px] mb-[58px]" />
+          <div className="flex gap-[15px] items-center text-[#767676]">
+            <input
+              type="checkbox"
+              name="privacyPolicy"
+              value="accepted"
+              required
+            />
+
+            <span>I have read and agree to the Privacy Policy</span>
+          </div>
+          <div className="flex gap-[15px] items-center text-[#767676] mt-5">
+            <span>Subscribe Newsletter</span>
+
+            <div className="flex items-center gap-5">
+              <label className="flex items-center gap-3 cursor-pointer text-sm">
+                <input
+                  type="radio"
+                  name="newsletter"
+                  value="yes"
+                  required
+                  className="appearance-none w-3 h-3 border-2 border-gray-500 checked:bg-gray-500 checked:border-gray-500 cursor-pointer"
+                />
+                Yes
+              </label>
+              <label className="flex items-center gap-3 cursor-pointer text-sm">
+                <input
+                  type="radio"
+                  name="newsletter"
+                  value="no"
+                  className="appearance-none w-3 h-3 border-2 border-gray-500 checked:bg-gray-500 checked:border-gray-500 cursor-pointer"
+                />
+                No
+              </label>
+            </div>
+          </div>
+          <PrimaryButton type="submit" text="Log In" className="mt-7.25" />
+        </form>
       </Container>
     </section>
   );
