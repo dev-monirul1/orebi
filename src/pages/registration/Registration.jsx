@@ -8,6 +8,7 @@ import Input from "../../components/ui/Input";
 import PrimaryButton from "../../components/ui/PrimaryButton";
 
 const Registration = () => {
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -23,6 +24,8 @@ const Registration = () => {
     console.log("Registration Data:", data);
 
     alert("Registration Successful!");
+
+    e.target.reset();
   };
 
   return (
