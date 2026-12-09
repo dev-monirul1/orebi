@@ -7,7 +7,7 @@ const BreadCrumb = ({label, rootLabel, rootUrl}) => {
     <div>
         <h3 className='text-[49px] font-bold text-black1 capitalize'>{label}</h3>
         <h6 className='flex gap-2 items-center mt-2.75'>
-            <Link to={rootUrl}>{rootLabel}</Link>
+            <Link className='capitalize' to={rootUrl}>{rootLabel}</Link>
              <FaAngleRight /> {label}</h6>
     </div>
   )

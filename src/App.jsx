@@ -10,6 +10,7 @@ import MyAccountIndex from './pages/my account/MyAccountIndex';
 import MyAccountLayouts from './components/layouts/MyAccountLayouts';
 import Registration from './pages/registration/Registration';
 import DashboardIndex from './pages/dashboard/DashboardIndex';
+import CartIndex from './pages/cart/CartIndex';
 
 
 
@@ -22,6 +23,7 @@ const router = createBrowserRouter(
       <Route path="/contact" element={<ContactIndex />} />
       <Route path="/shop" element={<ShopIndex />} />
       <Route path="/login" element={<LoginIndex />} />
+      <Route path="/cart" element={<CartIndex />} />
       <Route path="/registration" element={<Registration />} />
       <Route path="*" element={<CastomError />} />
       <Route  element={<MyAccountLayouts />}> 
