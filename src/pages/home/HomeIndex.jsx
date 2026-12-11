@@ -31,7 +31,7 @@ const HomeIndex = () => {
           </div>
           <button onClick={() => dispatch(decrement())}>Decrement</button>
           <h1 className="text-2xl text-red-500 py-10">Count {count} </h1>
-          <button onClick={() => dispatch(incrementByAmount(5))}>
+          <button onClick={() => dispatch(increment())}>
             Increment
           </button>
           <Testing value={show} changeState={setShow} />
