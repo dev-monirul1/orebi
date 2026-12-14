@@ -11,6 +11,7 @@ import MyAccountLayouts from './components/layouts/MyAccountLayouts';
 import Registration from './pages/registration/Registration';
 import DashboardIndex from './pages/dashboard/DashboardIndex';
 import CartIndex from './pages/cart/CartIndex';
+import CheckoutIndex from './pages/checkout/CheckoutIndex';
 
 
 
@@ -24,6 +25,7 @@ const router = createBrowserRouter(
       <Route path="/shop" element={<ShopIndex />} />
       <Route path="/login" element={<LoginIndex />} />
       <Route path="/cart" element={<CartIndex />} />
+      <Route path="/checkout" element={<CheckoutIndex />} />
       <Route path="/registration" element={<Registration />} />
       <Route path="*" element={<CastomError />} />
       <Route  element={<MyAccountLayouts />}> 
