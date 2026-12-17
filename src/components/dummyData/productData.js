@@ -1,44 +1,88 @@
+
 import productImg1 from '../../assets/images/productImg1.jpg'
 import productImg2 from '../../assets/images/productImg2.jpg'
 import productImg3 from '../../assets/images/productImg3.jpg'
 import productImg4 from '../../assets/images/productImg4.jpg'
 
-
-export const productData =[
+export const productData = [
     {
-        id:1,
-        name:"Basic Crew Neck Tee",
+        id: 1,
+        name: "Classic Cotton T-Shirt",
+        slug: "classic-cotton-t-shirt",
         category: "Black",
         image: productImg1,
         isNew: true,
         discount: null,
-        price: "44.00"
+        price: "44.00",
     },
     {
-        id:2,
-        name:"Basic Crew Neck Tee",
-        category: "Black",
+        id: 2,
+        name: "Premium Slim Fit Tee",
+        slug: "premium-slim-fit-tee",
+        category: "White",
         image: productImg2,
         isNew: true,
         discount: null,
-        price: "54.00"
+        price: "54.00",
     },
     {
-        id:3,
-        name:"Basic Crew Neck Tee",
-        category: "Black",
+        id: 3,
+        name: "Urban Casual Shirt",
+        slug: "urban-casual-shirt",
+        category: "Blue",
         image: productImg3,
         isNew: false,
         discount: "10",
-        price: "64.00"
+        price: "64.00",
     },
     {
-        id:4,
-        name:"Basic Crew Neck Tee",
-        category: "Black",
+        id: 4,
+        name: "Essential Summer Top",
+        slug: "essential-summer-top",
+        category: "Gray",
         image: productImg4,
         isNew: false,
         discount: null,
-        price: "74.00"
+        price: "74.00",
     },
+    // {
+    //     id: 5,
+    //     name: "Vintage Graphic Tee",
+    //     slug: "vintage-graphic-tee",
+    //     category: "Black",
+    //     image: productImg1,
+    //     isNew: true,
+    //     discount: null,
+    //     price: "44.00",
+    // },
+    // {
+    //     id: 6,
+    //     name: "Relaxed Fit Polo",
+    //     slug: "relaxed-fit-polo",
+    //     category: "White",
+    //     image: productImg2,
+    //     isNew: true,
+    //     discount: null,
+    //     price: "54.00",
+    // },
+    // {
+    //     id: 7,
+    //     name: "Minimal Streetwear Tee",
+    //     slug: "minimal-streetwear-tee",
+    //     category: "Blue",
+    //     image: productImg3,
+    //     isNew: false,
+    //     discount: "10",
+    //     price: "64.00",
+    // },
+    // {
+    //     id: 8,
+    //     name: "Modern Everyday Shirt",
+    //     slug: "modern-everyday-shirt",
+    //     category: "Gray",
+    //     image: productImg4,
+    //     isNew: false,
+    //     discount: null,
+    //     price: "74.00",
+    // },
 ]

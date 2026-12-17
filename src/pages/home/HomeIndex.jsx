@@ -8,6 +8,9 @@ import {
 } from "../../slices/counterSlice";
 import { useDispatch, useSelector } from "react-redux";
 import SpecialOffer from "./SpecialOffer";
+import PhoneOfTheYear from "./PhoneOfTheYear";
+import NewArrival from "./NewArrival";
+import PromotionalBanner from "./PromotionalBanner";
 
 const HomeIndex = () => {
   const [show, setShow] = useState(true);
@@ -37,7 +40,11 @@ const HomeIndex = () => {
           <Testing value={show} changeState={setShow} />
         </Container>
       </div>
-      <SpecialOffer/>
+      <PromotionalBanner/>
+      <NewArrival sectionTitle="New Arrivals" />
+      <SpecialOffer sectionTitle="Our Bestsellers" />
+      <PhoneOfTheYear/>
+      <SpecialOffer sectionTitle="Special Offers" />
     </>
   );
 };
