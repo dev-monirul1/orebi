@@ -13,6 +13,7 @@ import DashboardIndex from './pages/dashboard/DashboardIndex';
 import CartIndex from './pages/cart/CartIndex';
 import CheckoutIndex from './pages/checkout/CheckoutIndex';
 import SingleProductIndex from './pages/shop/singleProduct/SingleProductIndex';
+import AboutIndex from './pages/about/AboutIndex';
 
 
 
@@ -23,6 +24,7 @@ const router = createBrowserRouter(
     <Route element={<RootLayout />}>
       <Route index element={<HomeIndex />} />
       <Route path="/contact" element={<ContactIndex />} />
+      <Route path="/about" element={<AboutIndex />} />
       <Route path="/shop" element={<ShopIndex />} />
       <Route path="/shop/:id" element={<SingleProductIndex />} />
       <Route path="/login" element={<LoginIndex />} />
